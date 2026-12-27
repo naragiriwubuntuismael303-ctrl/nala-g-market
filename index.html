@@ -1,10 +1,76 @@
- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
-    <title>NALA-G Hub Market</title>
-    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-    <style>
-        :root {
-            --sky-
+ <style>
+  /* Ibi bituma ibintu vyose biri muri app bitabika inyuma y'akarongo ko hejuru */
+  body {
+    padding-top: 56px;
+  }
+
+  /* Akarongo ko hejuru (Top Navigation Bar) */
+  .top-nav-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 9999;
+    padding: 0 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Umwe umwe mu bitondeke hejuru */
+  .top-nav-item {
+    position: relative;
+    color: #5f6368;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  /* Iyo irimwo gukora (Active tab) */
+  .top-nav-item.active {
+    color: #ff6600;
+    font-weight: 700;
+  }
+
+  /* Akanyerezo kari musi y'irimo gukora */
+  .top-nav-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 6px;
+    right: 6px;
+    height: 3px;
+    background-color: #ff6600;
+    border-radius: 3px 3px 0 0;
+  }
+</style>
+
+<!-- Akarongo ka Navigation ko hejuru -->
+<header class="top-nav-container" id="nalagTopNav">
+  <a href="#all" class="top-nav-item active" onclick="setActiveTopNav(this, 'all')">All</a>
+  <a href="#products" class="top-nav-item" onclick="setActiveTopNav(this, 'products')">Products</a>
+  <a href="#manufacturers" class="top-nav-item" onclick="setActiveTopNav(this, 'manufacturers')">Manufacturers</a>
+  <a href="#worldwide" class="top-nav-item" onclick="setActiveTopNav(this, 'worldwide')">Worldwide</a>
+</header>
+
+<script>
+  function setActiveTopNav(element, tabName) {
+    // 1. Kura 'active' kuri bose
+    const tabs = document.querySelectorAll('#nalagTopNav .top-nav-item');
+    tabs.forEach(tab => tab.classList.remove('active'));
+
+    // 2. Shira 'active' kuwo bakandako
+    element.classList.add('active');
+
+    // 3. Ibi birakoreshwa kugira ufungure ibijanye n'iyo tab
+    console.log("Ugiye kuri tab yo hejuru: " + tabName);
+  }
+</script>
